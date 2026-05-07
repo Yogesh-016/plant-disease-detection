@@ -1,0 +1,37 @@
+# Data & large files
+data/
+*.zip
+*.h5
+*.pb
+
+# Model outputs (keep structure, ignore files)
+models/*.h5
+models/*.json
+models/*.png
+logs/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+.env
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Outputs (plots)
+outputs/
+
+# Kaggle
+kaggle.json
