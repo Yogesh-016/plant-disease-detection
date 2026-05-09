@@ -1,13 +1,22 @@
 # 🌿 Plant Disease Detection using CNN (MobileNetV2)
 
 > Deep learning model to detect **38 plant disease classes** from leaf images.  
-> Trained on the **PlantVillage dataset** — 163,000+ images across 14 plant species.
+> Trained on the **PlantVillage dataset** — 163,000+ images across 14 plant species.  
+> **Validation Accuracy: 96.94%** | Deployed on Hugging Face Spaces
+
+---
+
+## 🚀 Live Demo
+
+**👉 [Try the app on Hugging Face Spaces](https://huggingface.co/spaces/Yogesh-016/plant-disease-detection)**
 
 ---
 
 ## 📸 App Preview
 
-Upload a leaf image → Get instant disease diagnosis + severity + treatment advice.
+![Plant Disease Detection App](https://github.com/user-attachments/assets/5fc6a3b4-f0f5-440e-81eb-f4a7d7fda01c)
+
+> Upload any plant leaf image → get instant disease diagnosis, confidence score, severity level, and treatment advice.
 
 ---
 
@@ -36,8 +45,13 @@ plant-disease-detection/
 │   └── plantvillage-dataset/
 │       └── color/             ← point DATA_DIR here (38 sub-folders)
 │
+├── utils/
+│   ├── dataset_checker.py     # Validates dataset structure before training
+│   └── visualize_results.py   # Regenerates training plots after training
+│
 ├── outputs/                   # EDA plots saved by notebook
 ├── requirements.txt
+├── setup.py
 └── README.md
 ```
 
@@ -121,17 +135,32 @@ Example output:
   Treatment   : Apply metalaxyl or mancozeb immediately...
 
   Top-5 Predictions:
-    1. Tomato__Late_blight                             97.3%  ██████████████████████████████
-    2. Tomato__Early_blight                             1.8%  █
-    3. Tomato__Leaf_Mold                                0.5%
-    4. Potato__Late_blight                              0.3%
-    5. Tomato__Septoria_leaf_spot                       0.1%
+    1. Tomato__Late_blight          97.3%  ██████████████████████████████
+    2. Tomato__Early_blight          1.8%  █
+    3. Tomato__Leaf_Mold             0.5%
+    4. Potato__Late_blight           0.3%
+    5. Tomato__Septoria_leaf_spot    0.1%
 ==================================================
 ```
 
 ### 5. Launch Streamlit Web App
 ```bash
 streamlit run app/app.py
+```
+
+---
+
+## 📥 Download Trained Model
+
+The trained model is not included in this repo (file size too large for GitHub).
+
+**[⬇️ Download from Google Drive](https://drive.google.com/drive/folders/1cMOnrkaShkXhjWb-uEZ6GyD0RBgZYHqv?usp=drive_link)**
+
+After downloading, place the files here:
+```
+models/
+├── plant_disease_model.h5
+└── class_indices.json
 ```
 
 ---
@@ -165,87 +194,75 @@ Dense(38, Softmax)   ← 38 disease classes
 
 ## 📊 Dataset Details
 
-| Property         | Value |
-|------------------|-------|
-| Source           | [abdallahalidev/plantvillage-dataset](https://www.kaggle.com/datasets/abdallahalidev/plantvillage-dataset) |
-| Total Images     | 163,000+ |
-| Total Classes    | 38 |
-| Plant Species    | 14 |
-| Healthy Classes  | 14 |
-| Disease Classes  | 24 |
-| Image Format     | JPG (color) |
-| Folder Used      | `color/` |
+| Property | Value |
+|----------|-------|
+| Source | [abdallahalidev/plantvillage-dataset](https://www.kaggle.com/datasets/abdallahalidev/plantvillage-dataset) |
+| Total Images | 163,000+ |
+| Total Classes | 38 |
+| Plant Species | 14 |
+| Healthy Classes | 14 |
+| Disease Classes | 24 |
+| Image Format | JPG (color) |
+| Folder Used | `color/` |
 
 ---
 
-## 🌱 All 38 Classes
+## 🌱 All 38 Supported Classes
 
-| # | Plant | Class | Severity |
-|---|-------|-------|----------|
-| 1 | Apple | Apple Scab | Moderate |
-| 2 | Apple | Black Rot | Severe |
-| 3 | Apple | Cedar Apple Rust | Moderate |
-| 4 | Apple | Healthy | None |
-| 5 | Blueberry | Healthy | None |
-| 6 | Cherry | Powdery Mildew | Moderate |
-| 7 | Cherry | Healthy | None |
-| 8 | Corn | Cercospora / Gray Leaf Spot | Moderate |
-| 9 | Corn | Common Rust | Moderate |
-| 10 | Corn | Northern Leaf Blight | Severe |
-| 11 | Corn | Healthy | None |
-| 12 | Grape | Black Rot | Severe |
-| 13 | Grape | Esca (Black Measles) | Severe |
-| 14 | Grape | Leaf Blight | Moderate |
-| 15 | Grape | Healthy | None |
-| 16 | Orange | Citrus Greening (HLB) | Severe |
-| 17 | Peach | Bacterial Spot | Moderate |
-| 18 | Peach | Healthy | None |
-| 19 | Bell Pepper | Bacterial Spot | Moderate |
-| 20 | Bell Pepper | Healthy | None |
-| 21 | Potato | Early Blight | Moderate |
-| 22 | Potato | Late Blight | Severe |
-| 23 | Potato | Healthy | None |
-| 24 | Raspberry | Healthy | None |
-| 25 | Soybean | Healthy | None |
-| 26 | Squash | Powdery Mildew | Moderate |
-| 27 | Strawberry | Leaf Scorch | Moderate |
-| 28 | Strawberry | Healthy | None |
-| 29 | Tomato | Bacterial Spot | Moderate |
-| 30 | Tomato | Early Blight | Moderate |
-| 31 | Tomato | Late Blight | Severe |
-| 32 | Tomato | Leaf Mold | Moderate |
-| 33 | Tomato | Septoria Leaf Spot | Moderate |
-| 34 | Tomato | Spider Mites | Moderate |
-| 35 | Tomato | Target Spot | Moderate |
-| 36 | Tomato | Yellow Leaf Curl Virus | Severe |
-| 37 | Tomato | Tomato Mosaic Virus | Severe |
-| 38 | Tomato | Healthy | None |
+| # | Plant | Disease | Severity |
+|---|-------|---------|----------|
+| 1 | Apple | Apple Scab | 🟡 Moderate |
+| 2 | Apple | Black Rot | 🔴 Severe |
+| 3 | Apple | Cedar Apple Rust | 🟡 Moderate |
+| 4 | Apple | Healthy | 🟢 None |
+| 5 | Blueberry | Healthy | 🟢 None |
+| 6 | Cherry | Powdery Mildew | 🟡 Moderate |
+| 7 | Cherry | Healthy | 🟢 None |
+| 8 | Corn | Cercospora / Gray Leaf Spot | 🟡 Moderate |
+| 9 | Corn | Common Rust | 🟡 Moderate |
+| 10 | Corn | Northern Leaf Blight | 🔴 Severe |
+| 11 | Corn | Healthy | 🟢 None |
+| 12 | Grape | Black Rot | 🔴 Severe |
+| 13 | Grape | Esca (Black Measles) | 🔴 Severe |
+| 14 | Grape | Leaf Blight | 🟡 Moderate |
+| 15 | Grape | Healthy | 🟢 None |
+| 16 | Orange | Citrus Greening (HLB) | 🔴 Severe |
+| 17 | Peach | Bacterial Spot | 🟡 Moderate |
+| 18 | Peach | Healthy | 🟢 None |
+| 19 | Bell Pepper | Bacterial Spot | 🟡 Moderate |
+| 20 | Bell Pepper | Healthy | 🟢 None |
+| 21 | Potato | Early Blight | 🟡 Moderate |
+| 22 | Potato | Late Blight | 🔴 Severe |
+| 23 | Potato | Healthy | 🟢 None |
+| 24 | Raspberry | Healthy | 🟢 None |
+| 25 | Soybean | Healthy | 🟢 None |
+| 26 | Squash | Powdery Mildew | 🟡 Moderate |
+| 27 | Strawberry | Leaf Scorch | 🟡 Moderate |
+| 28 | Strawberry | Healthy | 🟢 None |
+| 29 | Tomato | Bacterial Spot | 🟡 Moderate |
+| 30 | Tomato | Early Blight | 🟡 Moderate |
+| 31 | Tomato | Late Blight | 🔴 Severe |
+| 32 | Tomato | Leaf Mold | 🟡 Moderate |
+| 33 | Tomato | Septoria Leaf Spot | 🟡 Moderate |
+| 34 | Tomato | Spider Mites | 🟡 Moderate |
+| 35 | Tomato | Target Spot | 🟡 Moderate |
+| 36 | Tomato | Yellow Leaf Curl Virus | 🔴 Severe |
+| 37 | Tomato | Tomato Mosaic Virus | 🔴 Severe |
+| 38 | Tomato | Healthy | 🟢 None |
 
 ---
 
-## 📈 Expected Results
+## 📈 Results
 
 | Metric | Value |
 |--------|-------|
-| Validation Accuracy | ~95%+ |
+| Train Accuracy | 96.64% |
+| Validation Accuracy | **96.94%** |
+| Validation Loss | 0.0932 |
+| Best Epoch | 12 |
 | Model Size | ~14 MB |
-| Inference Speed | ~50ms/image (CPU) |
-| Training Time | ~2–3 hours (CPU) / ~30 min (GPU) |
-
----
-
-## ☁️ Deploy for Free
-
-### Streamlit Cloud
-1. Push code to GitHub
-2. Go to [share.streamlit.io](https://share.streamlit.io)
-3. Connect your repo → Deploy
-
-### Hugging Face Spaces
-1. Create a Space at [huggingface.co/spaces](https://huggingface.co/spaces)
-2. Choose **Streamlit** SDK
-3. Upload code + `plant_disease_model.h5`
-4. Live in minutes!
+| Inference Speed | ~50ms / image (CPU) |
+| Training Time | ~30 min (GPU) / ~2–3 hrs (CPU) |
 
 ---
 
@@ -253,13 +270,24 @@ Dense(38, Softmax)   ← 38 disease classes
 
 | Tool | Purpose |
 |------|---------|
-| TensorFlow / Keras | Model training |
+| TensorFlow / Keras | Model training & inference |
 | MobileNetV2 | Transfer learning backbone |
-| Streamlit | Web application |
+| Streamlit | Web application (local) |
+| Gradio | Web application (Hugging Face) |
 | Plotly | Interactive charts |
 | Scikit-learn | Evaluation metrics |
 | Pandas | Data analysis |
 | Matplotlib / Seaborn | EDA visualizations |
+
+---
+
+## ☁️ Deployment
+
+| Platform | Link |
+|----------|------|
+| 🤗 Hugging Face Spaces | [Live Demo](https://huggingface.co/spaces/Yogesh-016/plant-disease-detection) |
+| 📦 GitHub | [Source Code](https://github.com/Yogesh-016/plant-disease-detection) |
+| 💾 Trained Model | [Google Drive](https://drive.google.com/drive/folders/1cMOnrkaShkXhjWb-uEZ6GyD0RBgZYHqv?usp=drive_link) |
 
 ---
 
